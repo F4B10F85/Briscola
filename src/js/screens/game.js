@@ -112,7 +112,7 @@ function renderCardBack() {
 
     return `
         <div class="playing-card card-back">
-            <span>B</span>
+            <div class="card-back-design"></div>
         </div>
     `;
 }
