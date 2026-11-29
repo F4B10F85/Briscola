@@ -7,6 +7,7 @@ import {
 let game = null;
 let view = null;
 let isAnimating = false;
+let animatedCardId = null;
 
 // Durata delle animazioni, in millisecondi.
 const CARD_PLAY_DELAY = 1800;
@@ -210,7 +211,12 @@ function renderGameScreen() {
                             ${firstPlay
                                 ? `
                                     <div class="played-card">
-                                        ${renderCard(firstPlay.card, "played-card-animation")}
+                                        ${renderCard(
+                                            firstPlay.card,
+                                            firstPlay.card.id === animatedCardId
+                                                ? "played-card-animation"
+                                                : ""
+                                        )}
                                         <span>${firstPlay.playerName}</span>
                                     </div>
                                 `
@@ -223,7 +229,12 @@ function renderGameScreen() {
                             ${secondPlay
                                 ? `
                                     <div class="played-card">
-                                        ${renderCard(secondPlay.card, "played-card-animation")}
+                                        ${renderCard(
+                                            secondPlay.card,
+                                            secondPlay.card.id === animatedCardId
+                                                ? "played-card-animation"
+                                                : ""
+                                        )}
                                         <span>${secondPlay.playerName}</span>
                                     </div>
                                 `
@@ -335,6 +346,7 @@ async function handleHumanMove(cardId) {
         view = createViewState(game);
 
         isAnimating = false;
+        animatedCardId = null;
 
         renderGameScreen();
 
@@ -399,9 +411,15 @@ async function animateCardPlayed(event) {
 
     view.message = `${event.playerName} gioca ${getCardLabel(event.card)}.`;
 
+    // Anima esclusivamente la carta appena giocata.
+    animatedCardId = event.card.id;
+
     renderGameScreen();
 
     await delay(CARD_PLAY_DELAY);
+
+    // La carta rimane sul tavolo, ma non deve più animarsi.
+    animatedCardId = null;
 }
 
 

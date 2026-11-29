@@ -1,21 +1,68 @@
 
 :root {
-    --color-background: #f5f1e8;
-    --color-surface: #fffdf8;
-    --color-primary: #245c4b;
-    --color-primary-dark: #194638;
-    --color-accent: #c39a5b;
-    --color-text: #292d29;
-    --color-text-muted: #85877f;
-    --color-border: #e5dfd2;
+    /* =====================================
+       PALETTE PRINCIPALE
+    ===================================== */
+
+    --color-background: #102b24;
+    --color-surface: #193b31;
+    --color-surface-light: #22483b;
+
+    --color-primary: #d3b477;
+    --color-primary-dark: #b18c4e;
+    --color-accent: #d9bd82;
+
+    --color-text: #f5efdf;
+    --color-text-muted: #a9b5a7;
+    --color-border: rgba(61, 43, 6, 0.648);
+
+    /* =====================================
+       COLORI CARTE
+    ===================================== */
+
+    --color-card: #f8f2e5;
+    --color-card-text: #263b30;
+    --color-card-border: #d8cdb7;
+
+    /* =====================================
+       TIPOGRAFIA
+    ===================================== */
 
     --font-main: "Ebrima", "Segoe UI", sans-serif;
+    --font-display: "Ebrima", "Times New Roman", serif;
+
+    /* =====================================
+       DIMENSIONI E FORME
+    ===================================== */
 
     --radius-small: 8px;
     --radius-medium: 14px;
     --radius-large: 22px;
+    --radius-round: 999px;
 
-    --shadow-soft: 0 8px 30px rgba(40, 50, 40, 0.07);
+    /* =====================================
+       OMBRE
+    ===================================== */
+
+    --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.18);
+    --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.25);
+    --shadow-gold: 0 5px 22px rgba(211, 180, 119, 0.12);
+
+    /* =====================================
+       ANIMAZIONI
+    ===================================== */
 
     --transition: 180ms ease;
+    --transition-smooth: 350ms ease;
+
+    /* =====================================
+       DIMENSIONI APP
+    ===================================== */
+
+    --app-max-width: 480px;
+    --app-padding: 22px;
+
+    /* Aree sicure Android */
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
 }
