@@ -1,0 +1,394 @@
+
+/* SCHERMATA DI GIOCO */
+
+.game-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--color-background);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+.game-header strong {
+    color: var(--color-primary);
+    font-size: 17px;
+}
+
+.game-table {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 0;
+    gap: 20px;
+}
+
+.player-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-area h2 {
+    color: var(--color-primary);
+    font-size: 16px;
+}
+
+.player-area p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.player-hand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 150px;
+}
+
+.card-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 76px;
+    height: 116px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+button.card-placeholder {
+    padding: 5px;
+}
+
+button.human-card {
+    transition: transform var(--transition);
+}
+
+button.human-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-accent);
+}
+
+.table-info {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.game-footer {
+    padding: 12px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* RISULTATI */
+
+.results-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 30px;
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.result-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.result-player span {
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.result-player strong {
+    color: var(--color-primary);
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.result-player small {
+    color: var(--color-text-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.result-separator {
+    color: var(--color-accent);
+    font-size: 28px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .game-screen {
+        padding: 12px;
+    }
+
+    .game-table {
+        gap: 12px;
+    }
+
+    .card-placeholder {
+        width: 62px;
+        height: 96px;
+    }
+
+    .player-hand {
+        gap: 6px;
+    }
+
+    .game-center {
+        gap: 12px;
+    }
+
+    .results-score {
+        gap: 18px;
+        padding: 20px 12px;
+    }
+
+    .result-player strong {
+        font-size: 34px;
+    }
+}
+
+/* CARTE E TAVOLO */
+
+.game-center-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.table-info {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+}
+
+.deck-area,
+.trump-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.table-label {
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.deck-count {
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+.deck-stack,
+.trump-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+}
+
+.playing-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 70px;
+    height: 104px;
+    padding: 12px 5px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+    font-family: Georgia, serif;
+}
+
+.playing-card-rank {
+    font-size: 21px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.playing-card-suit {
+    font-family: var(--font-main);
+    font-size: 10px;
+    text-transform: capitalize;
+}
+
+.card-back {
+    justify-content: center;
+    border: 2px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.card-placeholder.empty-card {
+    border: 1px dashed var(--color-border);
+    background: transparent;
+    box-shadow: none;
+}
+
+.table-play-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    min-height: 145px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: rgba(255, 253, 248, 0.55);
+}
+
+.played-card-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    min-height: 125px;
+}
+
+.played-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.played-card > span {
+    color: var(--color-text-muted);
+    font-size: 10px;
+}
+
+.played-card-animation {
+    animation: card-arrive 450ms ease-out;
+}
+
+@keyframes card-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.game-message {
+    min-height: 20px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.human-card {
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.human-card:hover:not(:disabled) {
+    transform: translateY(-10px);
+    border-color: var(--color-accent);
+}
+
+.human-card:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.human-hand,
+.bot-hand {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+
+    .playing-card {
+        width: 58px;
+        height: 88px;
+        padding: 9px 4px;
+    }
+
+    .playing-card-rank {
+        font-size: 17px;
+    }
+
+    .playing-card-suit {
+        font-size: 9px;
+    }
+
+    .table-info {
+        gap: 30px;
+    }
+
+    .table-play-area {
+        gap: 12px;
+        min-height: 125px;
+    }
+
+    .played-card-slot {
+        width: 75px;
+        min-height: 110px;
+    }
+
+    .game-center-area {
+        gap: 12px;
+    }
+}

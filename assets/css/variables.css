@@ -1,0 +1,21 @@
+
+:root {
+    --color-background: #f5f1e8;
+    --color-surface: #fffdf8;
+    --color-primary: #245c4b;
+    --color-primary-dark: #194638;
+    --color-accent: #c39a5b;
+    --color-text: #292d29;
+    --color-text-muted: #85877f;
+    --color-border: #e5dfd2;
+
+    --font-main: "Ebrima", "Segoe UI", sans-serif;
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 22px;
+
+    --shadow-soft: 0 8px 30px rgba(40, 50, 40, 0.07);
+
+    --transition: 180ms ease;
+}

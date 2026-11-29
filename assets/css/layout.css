@@ -1,0 +1,132 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+#app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.home-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    padding: 36px 24px 24px;
+    overflow: hidden;
+}
+
+.home-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.brand-mark {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-primary);
+    font-family: Georgia, serif;
+    font-size: 23px;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    gap: 48px;
+    text-align: center;
+}
+
+.home-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.eyebrow {
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.home-title h1 {
+    color: var(--color-primary);
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 12vw, 76px);
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+.home-title p {
+    max-width: 300px;
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.home-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 13px;
+}
+
+.home-footer {
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+@media (max-height: 650px) {
+    .home-screen {
+        padding-top: 20px;
+        padding-bottom: 16px;
+    }
+
+    .home-content {
+        gap: 25px;
+    }
+
+    .home-title {
+        gap: 10px;
+    }
+}

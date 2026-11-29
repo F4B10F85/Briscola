@@ -21,12 +21,11 @@ export function createSinglePlayerGame({
 
 
 /**
- * Gestisce la giocata del giocatore umano
- * e tutte le eventuali giocate consecutive del BOT.
+ * Gestisce il turno umano e le eventuali giocate
+ * consecutive del BOT.
  *
- * Restituisce il controllo quando:
- * - torna il turno umano;
- * - la partita termina.
+ * Restituisce tutti gli eventi nell'ordine in cui
+ * devono essere mostrati dall'interfaccia.
  */
 export function playHumanTurn(
     game,
@@ -34,11 +33,11 @@ export function playHumanTurn(
     humanPlayerIndex = 0
 ) {
 
-    const botPlayerIndex = 1 - humanPlayerIndex;
-
     if (![0, 1].includes(humanPlayerIndex)) {
         throw new Error("Indice del giocatore umano non valido.");
     }
+
+    const botPlayerIndex = 1 - humanPlayerIndex;
 
     if (game.status !== "playing") {
         throw new Error("La partita è terminata.");
@@ -48,15 +47,20 @@ export function playHumanTurn(
         throw new Error("Non è il turno del giocatore umano.");
     }
 
+    const events = [];
+    const botActions = [];
+
+    // Giocata umana.
     const humanResult = playCard(
         game,
         humanPlayerIndex,
         cardId
     );
 
-    const botActions = [];
+    events.push(...(humanResult.events ?? []));
 
-    // Il BOT continua a giocare finché il turno non torna umano.
+    // Il BOT gioca finché il turno non torna umano
+    // oppure la partita termina.
     while (
         game.status === "playing" &&
         game.currentPlayer === botPlayerIndex
@@ -68,11 +72,16 @@ export function playHumanTurn(
         );
 
         botActions.push(botAction);
+
+        if (botAction.result?.events) {
+            events.push(...botAction.result.events);
+        }
     }
 
     return {
         humanResult,
         botActions,
+        events,
         status: game.status,
         gameResult: game.status === "finished"
             ? getGameResult(game)
