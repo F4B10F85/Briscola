@@ -87,8 +87,9 @@ function getCardLabel(card) {
 }
 
 
+
 /**
- * Genera il codice HTML di una carta scoperta.
+ * Genera il codice HTML delle carte scoperte.
  */
 function renderCard(card, extraClass = "") {
 
@@ -96,10 +97,17 @@ function renderCard(card, extraClass = "") {
         return `<div class="card-placeholder empty-card"></div>`;
     }
 
+    const imagePath =
+        `assets/images/cards/${card.suit}/${card.rank}.png`;
+
     return `
         <div class="playing-card ${extraClass}">
-            <span class="playing-card-rank">${card.label}</span>
-            <span class="playing-card-suit">${card.suit}</span>
+            <img
+                class="playing-card-image"
+                src="${imagePath}"
+                alt="${card.label} di ${card.suit}"
+                draggable="false"
+            >
         </div>
     `;
 }
@@ -269,8 +277,12 @@ function renderGameScreen() {
                                 data-card-id="${card.id}"
                                 ${isAnimating ? "disabled" : ""}
                             >
-                                <span class="playing-card-rank">${card.label}</span>
-                                <span class="playing-card-suit">${card.suit}</span>
+                                <img
+                                    class="playing-card-image"
+                                    src="assets/images/cards/${card.suit}/${card.rank}.png"
+                                    alt="${card.label} di ${card.suit}"
+                                    draggable="false"
+                                >
                             </button>
                         `).join("")}
 

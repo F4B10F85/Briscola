@@ -104,4 +104,4 @@
             </footer>
 
         </main>
-    `,document.getElementById("new-game-button").addEventListener("click",async()=>{(await g(()=>import("./game-4c7p1FAm.js"),[])).renderGame()}),document.getElementById("online-game-button").addEventListener("click",()=>{console.log("Multiplayer online non ancora disponibile")}),document.getElementById("settings-button").addEventListener("click",()=>{console.log("Impostazioni")})}const L=Object.freeze(Object.defineProperty({__proto__:null,renderHome:m},Symbol.toStringTag,{value:"Module"}));function E(){m()}E();export{g as _,L as h};
+    `,document.getElementById("new-game-button").addEventListener("click",async()=>{(await g(()=>import("./game-BIrk5sNI.js"),[])).renderGame()}),document.getElementById("online-game-button").addEventListener("click",()=>{console.log("Multiplayer online non ancora disponibile")}),document.getElementById("settings-button").addEventListener("click",()=>{console.log("Impostazioni")})}const L=Object.freeze(Object.defineProperty({__proto__:null,renderHome:m},Symbol.toStringTag,{value:"Module"}));function E(){m()}E();export{g as _,L as h};
