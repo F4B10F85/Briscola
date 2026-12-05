@@ -1,0 +1,17 @@
+
+# Dipendenze
+node_modules/
+
+# Build Vite
+dist/
+
+# Build Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# File temporanei
+*.log
+.DS_Store
+git rm -r --cached dist
